@@ -1,96 +1,73 @@
 DROP:
-{name:»Очки»,price:1300,emoji:»🕶️»,desc:»Стильный аксессуар»},
-{name:»Шапки»,price:650,emoji:»🧢»,desc:»Разные цвета»}
-];
-let cart=[];
+<div class="logo-circle">
+  <div class="logo-inner">
+    <span>DROP</span>
+    <small>STREET</small>
+  </div>
+</div>
 
-function render(){
-document.getElementById(«products»).innerHTML=products.map((p,i)=>`
-<div class=«product»>
-<div class=«photo»>${p.emoji}</div>
-<div class=«info»>
-<h3>${p.name}</h3>
-<p>${p.desc}</p>
-<div class=«price»>${p.price} сом</div>
-<button class=«buy» onclick=«add(${i})»>В КОРЗИНУ</button>
-</div></div>`).join(«»);
-}
-function add(i){
-let x=cart.find(x=>x.id===i);
-if(x)x.qty++;else cart.push({id:i,qty:1});
-update();
-}
-function update(){
-document.getElementById(«count»).textContent=cart.reduce((s,x)=>s+x.qty,0);
-document.getElementById(«total»).textContent=cart.reduce((s,x)=>s+products[x.id].price*x.qty,0);
-document.getElementById(«items»).innerHTML=cart.length?cart.map(x=>`
-<div class=«cart-item»>
-<span>${products[x.id].name} × ${x.qty}</span>
-<span>${products[x.id].price*x.qty} сом <button onclick=«removeItem(${x.id})»>✕</button></span>
-</div>`).join(«»):»Корзина пуста»;
-}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);update()}
-function openCart(){document.getElementById(«overlay»).style.display=«flex»}
-function closeCart(){document.getElementById(«overlay»).style.display=«none»}
-function order(){
-if(!cart.length){alert(«Добавь товары в корзину»);return}
-let name=document.getElementById(«name»).value.trim();
-let phone=document.getElementById(«phone»).value.trim();
-let address=document.getElementById(«address»).value.trim();
-if(!name||!phone||!address){alert(«Заполни все поля»);return}
-let text=«Здравствуйте! Хочу оформить заказ DROP STREET.%0AИмя: «+encodeURIComponent(name)+»%0AТелефон: «+encodeURIComponent(phone)+»%0AАдрес: «+encodeURIComponent(address)+»%0AТовары:%0A»;
-cart.forEach(x=>{text+=encodeURIComponent(products[x.id].name+» × «+x.qty+» — «+products[x.id].price*x.qty+» сом»)+’%0A’});
-text+=«Итого: «+document.getElementById(«total»).textContent+» сом»;
-window.open(«https://t.me/dropstreet1?text=«+text,»_blank»);
-}
-render();
-</script>
-</body>
-</html>{name:»Очки»,price:1300,emoji:»🕶️»,desc:»Стильный аксессуар»},
-{name:»Шапки»,price:650,emoji:»🧢»,desc:»Разные цвета»}
-];
-let cart=[];
+<div class="status">
+  <span></span> НА СВЯЗИ · ОТВЕЧАЮ БЫСТРО
+</div>
 
-function render(){
-document.getElementById(«products»).innerHTML=products.map((p,i)=>`
-<div class=«product»>
-<div class=«photo»>${p.emoji}</div>
-<div class=«info»>
-<h3>${p.name}</h3>
-<p>${p.desc}</p>
-<div class=«price»>${p.price} сом</div>
-<button class=«buy» onclick=«add(${i})»>В КОРЗИНУ</button>
-</div></div>`).join(«»);
-}
-function add(i){
-let x=cart.find(x=>x.id===i);
-if(x)x.qty++;else cart.push({id:i,qty:1});
-update();
-}
-function update(){
-document.getElementById(«count»).textContent=cart.reduce((s,x)=>s+x.qty,0);
-document.getElementById(«total»).textContent=cart.reduce((s,x)=>s+products[x.id].price*x.qty,0);
-document.getElementById(«items»).innerHTML=cart.length?cart.map(x=>`
-<div class=«cart-item»>
-<span>${products[x.id].name} × ${x.qty}</span>
-<span>${products[x.id].price*x.qty} сом <button onclick=«removeItem(${x.id})»>✕</button></span>
-</div>`).join(«»):»Корзина пуста»;
-}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);update()}
-function openCart(){document.getElementById(«overlay»).style.display=«flex»}
-function closeCart(){document.getElementById(«overlay»).style.display=«none»}
-function order(){
-if(!cart.length){alert(«Добавь товары в корзину»);return}
-let name=document.getElementById(«name»).value.trim();
-let phone=document.getElementById(«phone»).value.trim();
-let address=document.getElementById(«address»).value.trim();
-if(!name||!phone||!address){alert(«Заполни все поля»);return}
-let text=«Здравствуйте! Хочу оформить заказ DROP STREET.%0AИмя: «+encodeURIComponent(name)+»%0AТелефон: «+encodeURIComponent(phone)+»%0AАдрес: «+encodeURIComponent(address)+»%0AТовары:%0A»;
-cart.forEach(x=>{text+=encodeURIComponent(products[x.id].name+» × «+x.qty+» — «+products[x.id].price*x.qty+» сом»)+’%0A’});
-text+=«Итого: «+document.getElementById(«total»).textContent+» сом»;
-window.open(«https://t.me/dropstreet1?text=«+text,»_blank»);
-}
-render();
-</script>
-</body>
-</html>
+<h1>DROP<span>.</span>STREET</h1>
+
+<p class="subtitle">
+  УЛИЧНАЯ ОДЕЖДА · БИШКЕК
+</p>
+
+<div class="ticker">
+  <div class="ticker-content">
+    DROP STREET ✦ ТВОЙ СТИЛЬ ✦ ТВОИ ПРАВИЛА ✦ DROP STREET ✦
+  </div>
+</div>
+
+<section class="navigation">
+  <div class="section-title">
+    <span>◆</span> НАВИГАЦИЯ
+  </div>
+
+  <a class="link-card featured"
+     href="https://t.me/dropstreet1"
+     target="_blank" rel="noopener">
+    <div class="card-icon">➤</div>
+    <div class="card-text">
+      <strong>TELEGRAM</strong>
+      <small>Канал и оформление заказа</small>
+      <small>@dropstreet1</small>
+    </div>
+    <div class="arrow">↗</div>
+  </a>
+
+  <a class="link-card"
+     href="https://wa.me/996704798079"
+     target="_blank" rel="noopener">
+    <div class="card-icon whatsapp">◉</div>
+    <div class="card-text">
+      <strong>WHATSAPP</strong>
+      <small>Быстрый заказ и вопросы</small>
+      <small>+996 704 798 079</small>
+    </div>
+    <div class="arrow">↗</div>
+  </a>
+
+  <a class="link-card"
+     href="https://t.me/dropstreet1"
+     target="_blank" rel="noopener">
+    <div class="card-icon">?</div>
+    <div class="card-text">
+      <strong>КОНСУЛЬТАЦИЯ</strong>
+      <small>Поможем выбрать одежду</small>
+      <small>Напиши нам в Telegram</small>
+    </div>
+    <div class="arrow">↗</div>
+  </a>
+
+</section>
+
+<div class="bottom">
+  <div class="bottom-line"></div>
+  <h2>DROP.STREET</h2>
+  <p>YOUR STYLE. YOUR RULES.</p>
+  <p class="copyright">БИШКЕК · КЫРГЫЗСТАН · 2026</p>
+</div>
